@@ -1,0 +1,112 @@
+class Nodo:
+    def __init__(self, valor):
+        self.valor = valor
+        self.izquierdo = None
+        self.derecho = None
+
+nodo_10 = Nodo(10)
+nodo_1 = Nodo(1)
+nodo_3_1 = Nodo(3)
+nodo_20 = Nodo(20)
+nodo_3_2 = Nodo(3)
+nodo_2 = Nodo(2)
+
+nodo_suma_abajo = Nodo('+')
+nodo_suma_abajo.izquierdo = nodo_10
+nodo_suma_abajo.derecho = nodo_1
+
+nodo_multiplicacion_1 = Nodo('*')
+nodo_multiplicacion_1.izquierdo = nodo_3_1
+nodo_multiplicacion_1.derecho = nodo_20
+
+nodo_multiplicacion_2 = Nodo('*')
+nodo_multiplicacion_2.izquierdo = nodo_3_2
+nodo_multiplicacion_2.derecho = nodo_2
+
+nodo_resta = Nodo('-')
+nodo_resta.izquierdo = nodo_suma_abajo
+nodo_resta.derecho = nodo_multiplicacion_1
+
+nodo_suma_arriba = Nodo('+')
+nodo_suma_arriba.izquierdo = nodo_resta
+nodo_suma_arriba.derecho = nodo_multiplicacion_2
+
+
+raiz = nodo_suma_arriba
+
+def evaluar(nodo):
+    if nodo is None:
+        return 0
+    if nodo.izquierdo is None and nodo.derecho is None:
+        return nodo.valor
+    izquierda = evaluar(nodo.izquierdo)
+    derecha = evaluar(nodo.derecho)
+    if nodo.valor == '+':
+        return izquierda + derecha
+    elif nodo.valor == '-':
+        return izquierda - derecha
+    elif nodo.valor == '*':
+        return izquierda * derecha
+    return 0
+
+
+def preorden(nodo):
+    if nodo is None:
+        return []
+    return [nodo.valor] + preorden(nodo.izquierdo) + preorden(nodo.derecho)
+
+def inorden(nodo):
+    if nodo is None:
+        return []
+    return inorden(nodo.izquierdo) + [nodo.valor] + inorden(nodo.derecho)
+
+def postorden(nodo):
+    if nodo is None:
+        return []
+    return postorden(nodo.izquierdo) + postorden(nodo.derecho) + [nodo.valor]
+
+
+print("=== CONSTRUCCIÓN DEL ÁRBOL ===")
+
+def contar_nodos(nodo):
+    if nodo is None:
+        return 0
+    return 1 + contar_nodos(nodo.izquierdo) + contar_nodos(nodo.derecho)
+
+nodos_totales = contar_nodos(raiz)
+print(f"✓ Árbol construido: {nodos_totales} nodos")
+
+
+print("\n=== EVALUACIÓN ===")
+print("Expresión: ((10 + 1) * 3 - 20) + (3 * 2)")
+resultado = evaluar(raiz)
+print(f"Resultado: {resultado}")
+
+
+print("\n=== RECORRIDOS ===")
+print(f"PreOrden: {preorden(raiz)}")
+print(f"InOrden: {inorden(raiz)}")
+print(f"PostOrden: {postorden(raiz)}")
+
+
+print("\n=== EXPLICACIÓN PASO A PASO ===")
+
+
+
+def explicacion(nodo):
+    if nodo is None:
+        return ""
+    if nodo.izquierdo is None and nodo.derecho is None:
+        return str(nodo.valor)
+    izquierda = explicacion(nodo.izquierdo)
+    derecha = explicacion(nodo.derecho)
+    if nodo.valor == '+':
+        return f"({izquierda} + {derecha})"
+    elif nodo.valor == '-':
+        return f"({izquierda} - {derecha})"
+    elif nodo.valor == '*':
+        return f"({izquierda} * {derecha})"
+    return ""
+
+explicacion_completa = explicacion(raiz)
+print(f"Explicación de la evaluación: {explicacion_completa}")

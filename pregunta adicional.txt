@@ -1,0 +1,9 @@
+Pregunta Adicional
+-5-2 = 7
+-4 * 7 = -28
+-1 / -2 = 0.5
+-28/-0.5 =56
+56 -3 = 53
+53/-1 = -53
+X = -53
+Haciendo caso a las normas el resultado seria -53
